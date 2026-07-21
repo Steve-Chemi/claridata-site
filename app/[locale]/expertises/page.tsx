@@ -1,21 +1,31 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
 import { expertises } from "@/lib/data/expertises";
+import { expertiseToArticles } from "@/lib/data/related";
+import { getPosts } from "@/lib/posts";
 import { Reveal } from "@/components/Reveal";
 import { CtaLink } from "@/components/CtaLink";
-import { ExpertiseIcon, CalendarIcon } from "@/components/icons";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { buildMetadata, servicesJsonLd, absoluteUrl } from "@/lib/seo";
+import { ExpertiseIcon, CalendarIcon, ArrowRight } from "@/components/icons";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/expertises">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return {
-    title: dict.expertisesPage.metaTitle,
-    description: dict.expertisesPage.metaDescription,
-  };
+  const title =
+    locale === "fr"
+      ? "Expertises Data & IA — Conseil, AMOA, gouvernance, BI, IA appliquée"
+      : "Data & AI expertise — Advisory, business analysis, governance, BI, applied AI";
+  const description =
+    locale === "fr"
+      ? "Conseil et pilotage Data/IA, AMOA Data, gouvernance Data, migration de systèmes, BI et IA appliquée aux métiers : les 7 expertises complémentaires de CLARIDATA."
+      : "Data/AI advisory and program leadership, business analysis, Data governance, system migration, BI and applied AI: CLARIDATA's 7 complementary areas of expertise.";
+  return buildMetadata({ locale, path: "/expertises", title, description });
 }
 
 export default async function ExpertisesPage({
@@ -24,9 +34,26 @@ export default async function ExpertisesPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
+  const posts = getPosts(locale);
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: dict.nav.home, href: `/${locale}` },
+          { name: dict.nav.expertises, href: `/${locale}/expertises` },
+        ]}
+      />
+      <JsonLd
+        data={servicesJsonLd(
+          locale,
+          expertises.map((e) => ({
+            title: e.title[locale],
+            description: e.tagline[locale],
+            url: `${absoluteUrl(locale, "/expertises")}#${e.slug}`,
+          }))
+        )}
+      />
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h1 className="font-display max-w-3xl text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">
@@ -83,6 +110,31 @@ export default async function ExpertisesPage({
                     </ul>
                   </div>
                 </div>
+
+                {expertiseToArticles[e.slug]?.length > 0 && (
+                  <div className="mt-8 border-t border-navy-100 pt-6 dark:border-navy-700">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-navy-400 dark:text-navy-300">
+                      {locale === "fr" ? "Pour aller plus loin" : "Related reading"}
+                    </p>
+                    <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                      {expertiseToArticles[e.slug].map((slug) => {
+                        const post = posts.find((p) => p.slug === slug);
+                        if (!post) return null;
+                        return (
+                          <li key={slug}>
+                            <Link
+                              href={`/${locale}/insights/${slug}`}
+                              className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-500 transition hover:text-violet-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+                            >
+                              {post.title}
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
               </article>
             </Reveal>
           ))}

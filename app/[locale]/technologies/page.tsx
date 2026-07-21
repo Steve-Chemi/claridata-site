@@ -4,6 +4,8 @@ import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
 import { techCategories } from "@/lib/data/technologies";
 import { Reveal } from "@/components/Reveal";
 import { CtaLink } from "@/components/CtaLink";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildMetadata } from "@/lib/seo";
 import { CalendarIcon } from "@/components/icons";
 
 export async function generateMetadata({
@@ -11,11 +13,15 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/technologies">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return {
-    title: dict.technologiesPage.metaTitle,
-    description: dict.technologiesPage.metaDescription,
-  };
+  const title =
+    locale === "fr"
+      ? "Technologies — Consultant Microsoft Fabric, Azure, Power BI, Python"
+      : "Technologies — Microsoft Fabric, Azure, Power BI, Python consultant";
+  const description =
+    locale === "fr"
+      ? "Consultant Microsoft Fabric et Azure, expert Power BI, Dataiku et Python : les technologies Data & IA mobilisées par CLARIDATA, organisées par usages métiers."
+      : "Microsoft Fabric and Azure consultant, Power BI, Dataiku and Python expert: the Data & AI technologies CLARIDATA works with, organized by business usage.";
+  return buildMetadata({ locale, path: "/technologies", title, description });
 }
 
 export default async function TechnologiesPage({
@@ -27,6 +33,12 @@ export default async function TechnologiesPage({
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: dict.nav.home, href: `/${locale}` },
+          { name: dict.nav.technologies, href: `/${locale}/technologies` },
+        ]}
+      />
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h1 className="font-display max-w-3xl text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">

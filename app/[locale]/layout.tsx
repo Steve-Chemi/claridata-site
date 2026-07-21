@@ -3,10 +3,12 @@ import { Inter, Sora } from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import "../globals.css";
-import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { getDictionary, isLocale, locales, externalLinks } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -37,9 +39,6 @@ export async function generateMetadata({
       template: `%s | CLARIDATA`,
     },
     description: dict.meta.baseDescription,
-    alternates: {
-      languages: { fr: "/fr", en: "/en" },
-    },
     openGraph: {
       siteName: "CLARIDATA",
       type: "website",
@@ -48,29 +47,6 @@ export async function generateMetadata({
       description: dict.meta.baseDescription,
       images: ["/claridata-logo.png"],
     },
-  };
-}
-
-// Données structurées Organisation (SEO)
-function organizationJsonLd(description: string) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "CLARIDATA",
-    url: "https://claridata.fr",
-    logo: "https://claridata.fr/claridata-logo.png",
-    email: "contact@claridata.fr",
-    description,
-    founder: { "@type": "Person", name: "Steve Chemi" },
-    areaServed: "FR",
-    knowsAbout: [
-      "Data strategy",
-      "AI strategy",
-      "Data governance",
-      "Business Intelligence",
-      "Data migration",
-      "Applied AI",
-    ],
   };
 }
 
@@ -96,12 +72,13 @@ export default async function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd(dict.meta.baseDescription)),
-          }}
+        <JsonLd
+          data={organizationJsonLd({
+            description: dict.meta.baseDescription,
+            linkedin: externalLinks.linkedin,
+          })}
         />
+        <JsonLd data={websiteJsonLd(locale as Locale)} />
       </head>
       <body className="flex min-h-screen flex-col">
         <a

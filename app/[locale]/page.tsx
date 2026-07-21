@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
 import { expertises } from "@/lib/data/expertises";
@@ -10,6 +11,24 @@ import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 import { CtaLink } from "@/components/CtaLink";
 import { ExpertiseIcon, ArrowRight, CalendarIcon } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
+import { buildMetadata, faqJsonLd } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const title =
+    locale === "fr"
+      ? "CLARIDATA — Consultant Data & IA, conseil et pilotage de transformations"
+      : "CLARIDATA — Data & AI Consultant, transformation advisory and delivery";
+  const description =
+    locale === "fr"
+      ? "Consultant Data & IA senior : conseil, gouvernance Data, AMOA Data et pilotage de programmes complexes. Structurez et réussissez votre transformation Data et IA."
+      : "Senior Data & AI consultant: advisory, Data governance, business analysis and program leadership for complex Data and AI transformations.";
+  return buildMetadata({ locale, path: "", title, description });
+}
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -236,6 +255,38 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
                   </p>
                 </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FAQ ─── */}
+      <section className="py-16 md:py-24">
+        <JsonLd data={faqJsonLd(h.faq.items)} />
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <Reveal>
+            <h2 className="font-display text-center text-2xl font-bold text-navy-800 sm:text-3xl dark:text-white">
+              {h.faq.title}
+            </h2>
+          </Reveal>
+          <div className="mt-10 space-y-3">
+            {h.faq.items.map((item, i) => (
+              <Reveal key={item.question} delay={i * 60}>
+                <details className="group rounded-2xl border border-navy-100 bg-white p-5 dark:border-navy-700 dark:bg-navy-900">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold text-navy-800 marker:content-none dark:text-white">
+                    {item.question}
+                    <span
+                      aria-hidden="true"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-navy-200 text-navy-400 transition group-open:rotate-45 dark:border-navy-600 dark:text-navy-300"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-600 dark:text-navy-100/80">
+                    {item.answer}
+                  </p>
+                </details>
               </Reveal>
             ))}
           </div>

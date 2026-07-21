@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/lib/i18n";
 import { getPosts, formatDate } from "@/lib/posts";
 import { Reveal } from "@/components/Reveal";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildMetadata } from "@/lib/seo";
 import { ArrowRight } from "@/components/icons";
 
 export async function generateMetadata({
@@ -11,11 +13,15 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/insights">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return {
-    title: dict.insightsPage.metaTitle,
-    description: dict.insightsPage.metaDescription,
-  };
+  const title =
+    locale === "fr"
+      ? "Insights — Data, IA et transformation : le blog de CLARIDATA"
+      : "Insights — Data, AI and transformation: the CLARIDATA blog";
+  const description =
+    locale === "fr"
+      ? "Cadrage, gouvernance Data, pilotage de programme, migration, IA appliquée : réflexions et retours d'expérience d'un consultant Data & IA senior."
+      : "Framing, Data governance, program leadership, migration, applied AI: perspectives and lessons learned from a senior Data & AI consultant.";
+  return buildMetadata({ locale, path: "/insights", title, description });
 }
 
 export default async function InsightsPage({
@@ -28,6 +34,12 @@ export default async function InsightsPage({
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: dict.nav.home, href: `/${locale}` },
+          { name: dict.nav.insights, href: `/${locale}/insights` },
+        ]}
+      />
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h1 className="font-display text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">

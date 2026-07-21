@@ -4,6 +4,8 @@ import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
 import { cases } from "@/lib/data/cases";
 import { Reveal } from "@/components/Reveal";
 import { CtaLink } from "@/components/CtaLink";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildMetadata } from "@/lib/seo";
 import { CalendarIcon } from "@/components/icons";
 
 export async function generateMetadata({
@@ -11,11 +13,15 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/realisations">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return {
-    title: dict.realisationsPage.metaTitle,
-    description: dict.realisationsPage.metaDescription,
-  };
+  const title =
+    locale === "fr"
+      ? "Réalisations — Transformations Data & IA pilotées par CLARIDATA"
+      : "Case studies — Data & AI transformations delivered by CLARIDATA";
+  const description =
+    locale === "fr"
+      ? "Migration de systèmes CRM/ERP, plateforme Data & IA, IA appliquée au service client, pilotage prédictif : des transformations Data pilotées de bout en bout, clients anonymisés."
+      : "CRM/ERP system migration, Data & AI platform, applied AI for customer service, predictive performance management: real transformations steered end to end, clients kept anonymous.";
+  return buildMetadata({ locale, path: "/realisations", title, description });
 }
 
 export default async function RealisationsPage({
@@ -28,6 +34,12 @@ export default async function RealisationsPage({
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: dict.nav.home, href: `/${locale}` },
+          { name: dict.nav.realisations, href: `/${locale}/realisations` },
+        ]}
+      />
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h1 className="font-display max-w-3xl text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">

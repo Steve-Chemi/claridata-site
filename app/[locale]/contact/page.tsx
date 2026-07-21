@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
 import { ContactForm } from "@/components/ContactForm";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildMetadata } from "@/lib/seo";
 import { CalendarIcon } from "@/components/icons";
 
 export async function generateMetadata({
@@ -9,11 +11,15 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  return {
-    title: dict.contactPage.metaTitle,
-    description: dict.contactPage.metaDescription,
-  };
+  const title =
+    locale === "fr"
+      ? "Contact — Planifier un échange avec un consultant Data & IA senior"
+      : "Contact — Book a call with a senior Data & AI consultant";
+  const description =
+    locale === "fr"
+      ? "Freelance Data senior disponible pour vos projets de conseil, gouvernance et pilotage Data & IA. Planifiez un échange de 30 minutes ou écrivez à contact@claridata.fr."
+      : "Senior freelance Data consultant available for your Data & AI advisory, governance and program leadership needs. Book a 30-minute call or write to contact@claridata.fr.";
+  return buildMetadata({ locale, path: "/contact", title, description });
 }
 
 export default async function ContactPage({
@@ -26,6 +32,12 @@ export default async function ContactPage({
 
   return (
     <>
+      <Breadcrumbs
+        items={[
+          { name: dict.nav.home, href: `/${locale}` },
+          { name: dict.nav.contact, href: `/${locale}/contact` },
+        ]}
+      />
       <section className="py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h1 className="font-display max-w-3xl text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">

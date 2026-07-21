@@ -9,8 +9,8 @@ type LegalContent = Record<Locale, LegalSection[]>;
 
 /**
  * Contenus juridiques de travail.
- * ⚠ À compléter et faire vérifier juridiquement avant mise en production
- * (voir CDC §24) : SIREN, siège social, directeur de publication, hébergeur.
+ * ⚠ À faire vérifier juridiquement avant mise en production (voir CDC §24).
+ * Siège social encore à compléter — SIREN et hébergeur renseignés.
  */
 export const legalNotice: LegalContent = {
   fr: [
@@ -19,7 +19,7 @@ export const legalNotice: LegalContent = {
       paragraphs: [
         "CLARIDATA, société par actions simplifiée unipersonnelle (SASU).",
         "Siège social : [adresse à compléter avant mise en production].",
-        "SIREN : [à compléter avant mise en production].",
+        "SIREN : 105 732 705.",
         "Email : contact@claridata.fr",
         "Directeur de la publication : Steve Chemi.",
       ],
@@ -27,7 +27,7 @@ export const legalNotice: LegalContent = {
     {
       heading: "Hébergement",
       paragraphs: [
-        "Hébergeur : [à compléter selon l'hébergement retenu — nom, adresse, téléphone].",
+        "Hébergeur : Netlify, Inc. — 44 Montgomery Street, Suite 300, San Francisco, California 94104, États-Unis.",
       ],
     },
     {
@@ -50,7 +50,7 @@ export const legalNotice: LegalContent = {
       paragraphs: [
         "CLARIDATA, a French single-shareholder simplified joint-stock company (SASU).",
         "Registered office: [to be completed before going live].",
-        "Company registration (SIREN): [to be completed before going live].",
+        "Company registration (SIREN): 105 732 705.",
         "Email: contact@claridata.fr",
         "Publishing director: Steve Chemi.",
       ],
@@ -58,7 +58,7 @@ export const legalNotice: LegalContent = {
     {
       heading: "Hosting",
       paragraphs: [
-        "Hosting provider: [to be completed once hosting is chosen — name, address, phone].",
+        "Hosting provider: Netlify, Inc. — 44 Montgomery Street, Suite 300, San Francisco, California 94104, USA.",
       ],
     },
     {

@@ -10,15 +10,29 @@ const labelCls =
 
 export function ContactForm({ dict }: { dict: Dictionary }) {
   const f = dict.contactPage.form;
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  // Soumission gérée par Netlify Forms (site hébergé sur Netlify) — les
+  // notifications par email vers contact@claridata.fr se configurent dans
+  // le tableau de bord Netlify (Project configuration > Forms > Notifications).
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // TODO production : brancher l'envoi (Formspree, Resend ou API interne)
-    setSubmitted(true);
+    setStatus("submitting");
+    const body = new URLSearchParams(new FormData(e.currentTarget) as unknown as Record<string, string>).toString();
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   }
 
-  if (submitted) {
+  if (status === "sent") {
     return (
       <div
         role="status"
@@ -27,7 +41,6 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
         <p className="text-lg font-semibold text-navy-800 dark:text-white">
           {f.success}
         </p>
-        <p className="mt-2 text-xs text-navy-400 dark:text-navy-300">{f.notWired}</p>
       </div>
     );
   }
@@ -43,7 +56,21 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
   );
 
   return (
-    <form onSubmit={handleSubmit} noValidate={false}>
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      onSubmit={handleSubmit}
+      noValidate={false}
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <p className="hidden">
+        <label>
+          Ne pas remplir si vous êtes humain : <input name="bot-field" />
+        </label>
+      </p>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelCls}>
@@ -132,11 +159,18 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
         {f.privacy}
       </p>
 
+      {status === "error" && (
+        <p role="alert" className="mt-4 text-sm font-medium text-red-600 dark:text-red-400">
+          {f.error}
+        </p>
+      )}
+
       <button
         type="submit"
-        className="gradient-brand mt-6 w-full rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:opacity-90 sm:w-auto"
+        disabled={status === "submitting"}
+        className="gradient-brand mt-6 w-full rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
       >
-        {f.submit}
+        {status === "submitting" ? f.submitting : f.submit}
       </button>
     </form>
   );

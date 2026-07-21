@@ -108,6 +108,41 @@ export const en: Dictionary = {
       title: "Transformations steered end to end.",
       viewAll: "View all case studies",
     },
+    faq: {
+      title: "Frequently asked questions",
+      items: [
+        {
+          question: "What does a senior Data & AI consultant do?",
+          answer:
+            "A senior Data & AI consultant such as CLARIDATA frames, steers and secures an organization's Data and AI transformations: from strategy to execution, including governance and team adoption. It brings expertise that is operational from day one on complex programs.",
+        },
+        {
+          question: "What's the difference between Data advisory and Data business analysis?",
+          answer:
+            "Data advisory defines the strategy, roadmap and governance of a Data or AI program. Data business analysis then translates these directions into concrete specifications and coordinates IT, Data and business teams through deployment. CLARIDATA covers both.",
+        },
+        {
+          question: "Does CLARIDATA work on short or long-term missions?",
+          answer:
+            "CLARIDATA adapts to the format that fits your need: a short framing engagement of a few weeks, program leadership support over several months, or ongoing support for a Data or AI program. The first conversation helps define the right format.",
+        },
+        {
+          question: "Why hire a Data governance consultant?",
+          answer:
+            "Without Data governance, data quality degrades and teams lose trust in their reporting tools. A Data governance consultant structures the roles, business rules and quality controls needed to make data reliable over the long run.",
+        },
+        {
+          question: "Does CLARIDATA support Microsoft Fabric projects?",
+          answer:
+            "Yes. CLARIDATA acts as a Microsoft Fabric consultant on framing, migration and program leadership for Data platforms built on this ecosystem, alongside Azure, Power BI and other Microsoft data tools.",
+        },
+        {
+          question: "What happens during a first conversation with CLARIDATA?",
+          answer:
+            "The first contact is a free, no-commitment 30-minute call to understand your challenges and identify the first concrete steps. It can be booked directly online from the site.",
+        },
+      ],
+    },
     finalCta: {
       title: "A complex Data or AI initiative to structure?",
       text: "Let's spend 30 minutes understanding your challenges and identifying the first concrete steps.",
@@ -188,11 +223,13 @@ export const en: Dictionary = {
       required: "required",
       optionalSection: "To better prepare our call (optional)",
       submit: "Send message",
+      submitting: "Sending…",
       privacy:
         "The information you share is used solely to respond to your request. No data is shared with third parties.",
       success:
         "Thank you for your message. We will get back to you within 24 to 48 business hours.",
-      notWired: "Form submission will be activated when the site goes live.",
+      error:
+        "Something went wrong while sending your message. Please try again, or email us directly at contact@claridata.fr.",
     },
   },
   aboutPage: {

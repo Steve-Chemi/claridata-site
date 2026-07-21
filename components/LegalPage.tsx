@@ -1,14 +1,18 @@
 import type { LegalSection } from "@/lib/data/legal";
+import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 
 export function LegalPage({
   title,
   sections,
+  breadcrumbs,
 }: {
   title: string;
   sections: LegalSection[];
+  breadcrumbs: Crumb[];
 }) {
   return (
     <section className="py-16 md:py-20">
+      <Breadcrumbs items={breadcrumbs} />
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <h1 className="font-display text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">
           {title}

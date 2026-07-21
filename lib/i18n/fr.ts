@@ -106,6 +106,41 @@ export const fr = {
       title: "Des transformations pilotées de bout en bout.",
       viewAll: "Voir toutes les réalisations",
     },
+    faq: {
+      title: "Questions fréquentes",
+      items: [
+        {
+          question: "Qu'est-ce qu'un consultant Data & IA senior ?",
+          answer:
+            "Un consultant Data & IA senior comme ceux de CLARIDATA cadre, pilote et sécurise les transformations Data et IA d'une organisation : de la stratégie à l'exécution, en passant par la gouvernance et l'adoption par les équipes. Il apporte une expertise immédiatement opérationnelle sur des programmes complexes.",
+        },
+        {
+          question: "Quelle est la différence entre conseil Data et AMOA Data ?",
+          answer:
+            "Le conseil Data définit la stratégie, la feuille de route et la gouvernance d'un programme Data ou IA. L'AMOA Data traduit ensuite ces orientations en spécifications concrètes et coordonne les équipes IT, Data et métiers jusqu'au déploiement. CLARIDATA couvre les deux volets.",
+        },
+        {
+          question: "CLARIDATA intervient-il en mission courte ou longue durée ?",
+          answer:
+            "CLARIDATA s'adapte au format qui correspond à votre besoin : cadrage ponctuel de quelques semaines, renfort de pilotage sur plusieurs mois, ou accompagnement continu d'un programme Data ou IA. Le premier échange permet de définir le format le plus adapté.",
+        },
+        {
+          question: "Pourquoi faire appel à un consultant en gouvernance Data ?",
+          answer:
+            "Sans gouvernance Data, la qualité des données se dégrade et la confiance des équipes dans les outils de pilotage s'érode. Un consultant en gouvernance Data structure les rôles, les règles de gestion et les contrôles qualité nécessaires pour fiabiliser durablement les données.",
+        },
+        {
+          question: "CLARIDATA accompagne-t-il les projets Microsoft Fabric ?",
+          answer:
+            "Oui. CLARIDATA intervient comme consultant Microsoft Fabric sur le cadrage, la migration et le pilotage de plateformes Data construites sur cet écosystème, aux côtés d'Azure, Power BI et des autres outils data de Microsoft.",
+        },
+        {
+          question: "Comment se déroule un premier échange avec CLARIDATA ?",
+          answer:
+            "Le premier contact est un échange de 30 minutes, sans engagement, pour comprendre vos enjeux et identifier les premières pistes d'action. Il se planifie directement en ligne depuis le site.",
+        },
+      ],
+    },
     finalCta: {
       title: "Un projet Data ou IA complexe à structurer ?",
       text: "Échangeons pendant 30 minutes pour comprendre vos enjeux et identifier les premières pistes d'action.",
@@ -186,12 +221,13 @@ export const fr = {
       required: "obligatoire",
       optionalSection: "Pour mieux préparer notre échange (facultatif)",
       submit: "Envoyer le message",
+      submitting: "Envoi en cours…",
       privacy:
         "Les informations transmises sont utilisées uniquement pour répondre à votre demande. Aucune donnée n'est partagée avec des tiers.",
       success:
         "Merci pour votre message. Nous revenons vers vous sous 24 à 48 heures ouvrées.",
-      notWired:
-        "L'envoi du formulaire sera activé à la mise en production du site.",
+      error:
+        "Une erreur est survenue lors de l'envoi. Merci de réessayer, ou d'écrire directement à contact@claridata.fr.",
     },
   },
   aboutPage: {
