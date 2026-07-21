@@ -1,0 +1,51 @@
+# Configuration Decap CMS — administration du blog Insights
+#
+# ⚠ À finaliser au moment du déploiement :
+#  - Sur Netlify : backend "git-gateway" + activation de Netlify Identity.
+#  - Sur Vercel/GitHub : backend "github" avec le dépôt réel (repo: user/claridata-site)
+#    et une GitHub OAuth App.
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/insights"
+public_folder: "/images/insights"
+
+locale: fr
+
+collections:
+  - name: "insights-fr"
+    label: "Articles (Français)"
+    folder: "content/insights/fr"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Résumé", name: "summary", widget: "text" }
+      - { label: "Catégorie", name: "category", widget: "string" }
+      - { label: "Tags", name: "tags", widget: "list", default: [] }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Auteur", name: "author", widget: "string", default: "Steve Chemi" }
+      - { label: "Image principale", name: "image", widget: "image", required: false }
+      - { label: "Titre SEO", name: "seoTitle", widget: "string", required: false }
+      - { label: "Description SEO", name: "seoDescription", widget: "text", required: false }
+      - { label: "Image de partage social", name: "ogImage", widget: "image", required: false }
+      - { label: "Contenu", name: "body", widget: "markdown" }
+
+  - name: "insights-en"
+    label: "Articles (English)"
+    folder: "content/insights/en"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Category", name: "category", widget: "string" }
+      - { label: "Tags", name: "tags", widget: "list", default: [] }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Author", name: "author", widget: "string", default: "Steve Chemi" }
+      - { label: "Main image", name: "image", widget: "image", required: false }
+      - { label: "SEO title", name: "seoTitle", widget: "string", required: false }
+      - { label: "SEO description", name: "seoDescription", widget: "text", required: false }
+      - { label: "Social share image", name: "ogImage", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
