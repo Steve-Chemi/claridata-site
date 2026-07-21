@@ -62,6 +62,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
 
   return (
     <form name="contact" onSubmit={handleSubmit} noValidate={false}>
+      <input type="hidden" name="form-name" value="contact" />
       <p className="hidden">
         <label>
           Ne pas remplir si vous êtes humain : <input name="bot-field" />
