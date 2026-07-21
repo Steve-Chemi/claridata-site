@@ -1,0 +1,28 @@
+<html>
+  <head></head>
+  <body>
+    <!--
+      Fichier de déclaration statique requis par @netlify/plugin-nextjs@5
+      pour que Netlify détecte le formulaire "contact" au moment du build
+      (Next.js ne garantit plus un HTML totalement statique scannable).
+      Voir : https://opennext.js.org/netlify/forms
+      Ce fichier n'est jamais affiché — les champs doivent juste correspondre
+      à ceux de components/ContactForm.tsx.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" type="text" />
+      <input name="company" type="text" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <input name="role" type="text" />
+      <input name="sector" type="text" />
+      <input name="needType" type="text" />
+      <textarea name="description"></textarea>
+      <input name="deadline" type="text" />
+      <input name="orgSize" type="text" />
+      <input name="budget" type="text" />
+    </form>
+  </body>
+</html>

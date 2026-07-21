@@ -15,12 +15,17 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
   // Soumission gérée par Netlify Forms (site hébergé sur Netlify) — les
   // notifications par email vers contact@claridata.fr se configurent dans
   // le tableau de bord Netlify (Project configuration > Forms > Notifications).
+  // Le formulaire est déclaré à part dans public/__forms.html : avec le
+  // runtime Next.js de Netlify (@netlify/plugin-nextjs@5), les pages ne sont
+  // plus garanties totalement statiques au moment du build, donc Netlify ne
+  // peut pas scanner ce composant directement pour détecter le formulaire.
+  // Voir https://opennext.js.org/netlify/forms
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("submitting");
     const body = new URLSearchParams(new FormData(e.currentTarget) as unknown as Record<string, string>).toString();
     try {
-      const res = await fetch("/", {
+      const res = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body,
@@ -56,15 +61,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
   );
 
   return (
-    <form
-      name="contact"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      onSubmit={handleSubmit}
-      noValidate={false}
-    >
-      <input type="hidden" name="form-name" value="contact" />
+    <form name="contact" onSubmit={handleSubmit} noValidate={false}>
       <p className="hidden">
         <label>
           Ne pas remplir si vous êtes humain : <input name="bot-field" />
