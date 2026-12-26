@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
 import { ContactForm } from "@/components/ContactForm";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHero } from "@/components/PageHero";
 import { buildMetadata } from "@/lib/seo";
 import { CalendarIcon } from "@/components/icons";
 
@@ -32,59 +32,36 @@ export default async function ContactPage({
 
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHero
+        crumbs={[
           { name: dict.nav.home, href: `/${locale}` },
           { name: dict.nav.contact, href: `/${locale}/contact` },
         ]}
+        title={t.title}
+        text={t.text}
+        photo="entretien-direction"
+        m={88}
       />
-      <section className="py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h1 className="font-display max-w-3xl text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">
-            {t.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-navy-600 dark:text-navy-100/90">
-            {t.text}
-          </p>
-        </div>
-      </section>
+      <div className="wrap grid items-start gap-14 py-20 lg:grid-cols-[1fr_1.35fr] lg:gap-24 lg:py-32">
+        <section className="arc-tr bg-navy-800 p-8 text-white sm:p-12 lg:sticky lg:top-28 lg:pt-28">
+          <h2 className="display text-3xl sm:text-[2.6rem]">{t.calendarTitle}</h2>
+          <p className="mt-4 text-lg text-navy-100">{t.calendarText}</p>
+          <a href={externalLinks.booking} target="_blank" rel="noopener noreferrer" className="btn mt-9">
+            <CalendarIcon />
+            {dict.common.bookCallShort}
+          </a>
+        </section>
 
-      <section className="pb-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* Prise de rendez-vous */}
-          <div>
-            <div className="gradient-brand relative overflow-hidden rounded-3xl p-8 text-white sm:p-10">
-              <CalendarIcon className="h-8 w-8" />
-              <h2 className="font-display mt-4 text-2xl font-bold">
-                {t.calendarTitle}
-              </h2>
-              <p className="mt-3 text-white/90">{t.calendarText}</p>
-              <a
-                href={externalLinks.booking}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy-800 shadow-lg transition hover:bg-navy-50"
-              >
-                <CalendarIcon className="h-4 w-4" />
-                {dict.common.bookCall}
-              </a>
-            </div>
-            <p className="mt-4 text-xs text-navy-400 dark:text-navy-300">
-              {externalLinks.email}
-            </p>
+        <section>
+          <h2 className="display text-3xl text-navy-800 sm:text-[2.6rem] dark:text-white">{t.formTitle}</h2>
+          <a href={`mailto:${externalLinks.email}`} className="lk mt-3 text-navy-800 dark:text-white">
+            {externalLinks.email}
+          </a>
+          <div className="mt-10">
+            <ContactForm dict={dict} />
           </div>
-
-          {/* Formulaire */}
-          <div>
-            <h2 className="font-display text-xl font-bold text-navy-800 dark:text-white">
-              {t.formTitle}
-            </h2>
-            <div className="mt-6">
-              <ContactForm dict={dict} />
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

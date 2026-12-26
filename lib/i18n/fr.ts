@@ -14,6 +14,7 @@ export const fr = {
     contact: "Contact",
   },
   common: {
+    mainNav: "Navigation principale",
     bookCall: "Planifier un échange de 30 minutes",
     bookCallShort: "Planifier un échange",
     downloadPdf: "Télécharger la présentation",
@@ -22,7 +23,6 @@ export const fr = {
     viewAll: "Tout voir",
     readMore: "Lire l'article",
     back: "Retour",
-    themeToggle: "Basculer le thème clair / sombre",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     languageSwitch: "Changer de langue",
@@ -31,80 +31,66 @@ export const fr = {
   home: {
     hero: {
       title: "Transformer la complexité Data et IA en décisions et résultats.",
-      text1:
-        "Les transformations Data et IA nécessitent plus que des technologies. Elles exigent une vision claire, un pilotage rigoureux et la capacité à aligner les métiers, les équipes et les enjeux stratégiques.",
-      text2:
-        "CLARIDATA accompagne les organisations dans le cadrage, le pilotage et la mise en œuvre de leurs transformations Data et IA.",
-      ctaSecondary: "Découvrir les expertises",
-      signature: "Conseil et pilotage de la décision par la donnée.",
+      /** Le même titre, découpé pour l'affichage. */
+      titleLines: ["Transformer la", "complexité Data et IA", "en décisions", "et résultats."],
+      pause: "Mettre le diaporama en pause",
+      play: "Relancer le diaporama",
+      text: "Conseil et pilotage de la décision par la donnée.",
+      ctaSecondary: "Découvrir les expertises"
     },
-    problem: {
-      title:
-        "Les transformations Data et IA deviennent complexes lorsqu'elles doivent produire des résultats concrets.",
-      cards: [
+    method: {
+      title: "De l'ambition aux résultats concrets.",
+      steps: [
         {
           title: "Cadrer",
-          text: "Transformer une ambition Data ou IA en feuille de route claire.",
+          text: "Une ambition devient une feuille de route."
         },
         {
           title: "Aligner",
-          text: "Faire dialoguer directions métiers, IT, Data et partenaires.",
+          text: "Métiers, IT et Data avancent ensemble."
         },
         {
           title: "Piloter",
-          text: "Maintenir le cap sur les coûts, les délais, la qualité et la valeur métier.",
+          text: "Coûts, délais, qualité : le cap est tenu."
         },
         {
           title: "Transformer",
-          text: "Passer de l'expérimentation à des solutions adoptées et opérationnelles.",
-        },
-      ],
-    },
-    value: {
-      title:
-        "À l'intersection de la stratégie, des métiers, de la technologie et de l'exécution.",
-      message:
-        "CLARIDATA intervient là où les transformations nécessitent à la fois compréhension métier, expertise Data & IA et capacité de pilotage.",
-      diagram: {
-        business: "Enjeux métiers",
-        strategy: "Stratégie",
-        data: "Data",
-        ai: "IA",
-        steering: "Pilotage",
-        results: "Résultats",
-      },
+          text: "L'essai devient une solution adoptée."
+        }
+      ]
     },
     expertisesSection: {
-      title: "Des expertises complémentaires pour faire avancer vos transformations.",
-      viewAll: "Découvrir toutes les expertises",
+      discover: "Découvrir cette expertise",
+      title: "Sept expertises pour faire avancer vos transformations.",
+      viewAll: "Toutes les expertises"
     },
     why: {
       title: "Une expertise qui relie la vision à l'exécution.",
       pillars: [
         {
-          title: "Vision stratégique",
-          text: "Comprendre les enjeux business avant de parler technologie.",
+          title: "Stratégie",
+          text: "Les enjeux business avant la technologie."
         },
         {
-          title: "Expertise Data & IA",
-          text: "Maîtriser les enjeux techniques et fonctionnels.",
+          title: "Data & IA",
+          text: "La maîtrise technique et fonctionnelle."
+        },
+        {
+          title: "Métiers",
+          text: "Des solutions réellement utilisées."
         },
         {
           title: "Pilotage",
-          text: "Structurer les décisions, les priorités et les responsabilités.",
-        },
-        {
-          title: "Adoption",
-          text: "Faire en sorte que les solutions soient réellement utilisées.",
-        },
-      ],
+          text: "Des décisions, priorités et rôles clairs."
+        }
+      ]
     },
     stats: {
-      title: "Une expérience construite sur le terrain.",
+      title: "Une expérience construite sur le terrain."
     },
     cases: {
       title: "Des transformations pilotées de bout en bout.",
-      viewAll: "Voir toutes les réalisations",
+      viewAll: "Toutes les réalisations"
     },
     faq: {
       title: "Questions fréquentes",
@@ -143,16 +129,14 @@ export const fr = {
     },
     finalCta: {
       title: "Un projet Data ou IA complexe à structurer ?",
-      text: "Échangeons pendant 30 minutes pour comprendre vos enjeux et identifier les premières pistes d'action.",
+      text: "30 minutes pour comprendre vos enjeux et identifier les premières pistes d'action.",
     },
   },
   expertisesPage: {
     metaTitle: "Expertises — Conseil, AMOA, gouvernance, BI et IA",
     metaDescription:
       "Conseil & pilotage Data/IA, AMOA, gouvernance et qualité des données, migration de systèmes, BI, IA appliquée aux métiers et conduite du changement.",
-    title: "Des expertises complémentaires pour faire avancer vos transformations.",
-    intro:
-      "De la stratégie à l'adoption, CLARIDATA couvre l'ensemble du cycle de vie d'une transformation Data ou IA.",
+    title: "Sept expertises, de la stratégie à l'adoption.",
     servicesLabel: "Interventions types",
   },
   realisationsPage: {
@@ -161,7 +145,7 @@ export const fr = {
       "Cas concrets de transformations Data et IA : migration de systèmes, plateforme Data, IA appliquée au service client, pilotage prédictif de la performance.",
     title: "Des transformations pilotées de bout en bout.",
     intro:
-      "Quelques exemples représentatifs d'interventions menées sur des transformations Data et IA complexes. Par confidentialité, les clients restent anonymes.",
+      "Par confidentialité, les clients restent anonymes.",
     challenge: "Enjeu",
     intervention: "Intervention",
     result: "Résultat",
@@ -172,7 +156,7 @@ export const fr = {
       "Microsoft Fabric, Azure, Power BI, Dataiku, Salesforce, SAP, Python… Les technologies maîtrisées par CLARIDATA, organisées par usages.",
     title: "Les technologies au service des enjeux.",
     intro:
-      "La technologie n'est jamais une fin en soi. CLARIDATA mobilise les outils adaptés à chaque contexte, au service des enjeux métiers.",
+      "Jamais une fin en soi : le bon outil pour chaque contexte.",
     contextLabel: "Contexte d'utilisation",
   },
   insightsPage: {
@@ -180,8 +164,7 @@ export const fr = {
     metaDescription:
       "Réflexions et retours d'expérience sur la Data, l'IA et la transformation des organisations.",
     title: "Insights",
-    subtitle:
-      "Réflexions et retours d'expérience sur la Data, l'IA et la transformation des organisations.",
+    subtitle: "Retours d'expérience sur la Data, l'IA et la transformation.",
     published: "Publié le",
     backToList: "Tous les articles",
     minRead: "min de lecture",
@@ -191,10 +174,9 @@ export const fr = {
     metaDescription:
       "Un projet Data ou IA complexe à structurer ? Échangeons pendant 30 minutes pour comprendre vos enjeux et identifier les premières pistes d'action.",
     title: "Un projet Data ou IA complexe à structurer ?",
-    text: "Échangeons pendant 30 minutes pour comprendre vos enjeux et identifier les premières pistes d'action.",
-    calendarTitle: "Réserver directement un créneau",
-    calendarText:
-      "Échange découverte Data & IA — 30 minutes. Choisissez le créneau qui vous convient.",
+    text: "30 minutes pour comprendre vos enjeux et identifier les premières pistes d'action.",
+    calendarTitle: "Réserver un créneau",
+    calendarText: "Échange découverte Data & IA",
     formTitle: "Ou laissez-nous un message",
     form: {
       name: "Nom",
@@ -219,7 +201,7 @@ export const fr = {
       orgSize: "Taille de l'organisation",
       budget: "Budget indicatif",
       required: "obligatoire",
-      optionalSection: "Pour mieux préparer notre échange (facultatif)",
+      optionalSection: "Préciser mon projet (facultatif)",
       submit: "Envoyer le message",
       submitting: "Envoi en cours…",
       privacy:
@@ -236,9 +218,16 @@ export const fr = {
       "CLARIDATA est fondée par Steve Chemi, consultant Data & IA spécialisé dans le pilotage de transformations complexes, la gouvernance de la donnée, la BI et l'IA appliquée.",
     title: "L'expertise derrière CLARIDATA",
     paragraphs: [
-      "CLARIDATA est fondée par Steve Chemi, consultant Data & IA spécialisé dans le pilotage de transformations complexes, la gouvernance de la donnée, la Business Intelligence et l'IA appliquée.",
-      "Son parcours combine une expertise technique en Data et IA avec une expérience significative du pilotage de programmes, de la coordination d'équipes et de l'accompagnement de directions métiers.",
-      "Le parcours inclut notamment des expériences de pilotage Data & IA, de migration de systèmes, de gouvernance et de déploiement d'applications métier.",
+      "CLARIDATA est fondée par Steve Chemi, consultant Data & IA spécialisé dans le pilotage de transformations complexes.",
+      "Une double expérience : l'expertise technique, et le pilotage de programmes, d'équipes et de directions métiers.",
+    ],
+    fields: [
+      "Pilotage Data & IA",
+      "Gouvernance de la donnée",
+      "Business Intelligence",
+      "IA appliquée",
+      "Migration de systèmes",
+      "Applications métier",
     ],
     linkedinCta: "Suivre CLARIDATA sur LinkedIn",
   },

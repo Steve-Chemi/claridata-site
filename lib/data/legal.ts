@@ -27,7 +27,7 @@ export const legalNotice: LegalContent = {
     {
       heading: "Hébergement",
       paragraphs: [
-        "Hébergeur : Netlify, Inc. — 44 Montgomery Street, Suite 300, San Francisco, California 94104, États-Unis.",
+        "Hébergeur : Netlify, Inc. — 101 2nd Street, San Francisco, California 94105, États-Unis.",
       ],
     },
     {
@@ -58,7 +58,7 @@ export const legalNotice: LegalContent = {
     {
       heading: "Hosting",
       paragraphs: [
-        "Hosting provider: Netlify, Inc. — 44 Montgomery Street, Suite 300, San Francisco, California 94104, USA.",
+        "Hosting provider: Netlify, Inc. — 101 2nd Street, San Francisco, California 94105, USA.",
       ],
     },
     {
@@ -154,7 +154,7 @@ export const cookiesPolicy: LegalContent = {
       heading: "Utilisation des cookies",
       paragraphs: [
         "Le site claridata.fr n'utilise actuellement aucun cookie de suivi publicitaire ni de mesure d'audience tierce.",
-        "Une seule information est stockée localement dans votre navigateur (localStorage) : votre préférence de thème clair ou sombre. Cette information reste sur votre appareil, n'est transmise à aucun serveur et ne permet pas de vous identifier.",
+        "Aucune préférence de navigation n'est enregistrée dans votre navigateur.",
       ],
     },
     {
@@ -170,7 +170,7 @@ export const cookiesPolicy: LegalContent = {
       heading: "Use of cookies",
       paragraphs: [
         "The claridata.fr website currently uses no advertising or third-party analytics cookies.",
-        "Only one piece of information is stored locally in your browser (localStorage): your light or dark theme preference. It stays on your device, is never sent to any server and cannot identify you.",
+        "No browsing preference is stored in your browser.",
       ],
     },
     {

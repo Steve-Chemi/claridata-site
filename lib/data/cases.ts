@@ -1,10 +1,15 @@
 import type { Locale } from "@/lib/i18n/config";
+import type { PhotoName } from "@/components/Photo";
 
 type Localized = Record<Locale, string>;
 type LocalizedList = Record<Locale, string[]>;
 
 export interface CaseStudy {
   slug: string;
+  photo: PhotoName;
+  color: string;
+  /** Point de cadrage de la photo. */
+  p: string;
   sector: Localized;
   title: Localized;
   challenge: Localized;
@@ -15,6 +20,9 @@ export interface CaseStudy {
 export const cases: CaseStudy[] = [
   {
     slug: "transformation-data-groupe-industriel",
+    photo: "bras-robotise",
+    color: "#22c8f5",
+    p: "50% 45%",
     sector: { fr: "Industrie", en: "Manufacturing" },
     title: {
       fr: "Transformation Data d'un groupe industriel international",
@@ -47,6 +55,9 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: "plateforme-data-ia",
+    photo: "passerelles",
+    color: "#8a55e8",
+    p: "55% 35%",
     sector: { fr: "Plateforme Data", en: "Data platform" },
     title: {
       fr: "Structuration d'une plateforme Data & IA",
@@ -79,6 +90,9 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: "ia-service-client",
+    photo: "service-client",
+    color: "#e8318a",
+    p: "55% 35%",
     sector: { fr: "Service client", en: "Customer service" },
     title: {
       fr: "IA appliquée au service client",
@@ -109,6 +123,9 @@ export const cases: CaseStudy[] = [
   },
   {
     slug: "pilotage-predictif",
+    photo: "train",
+    color: "#f7941d",
+    p: "45% 35%",
     sector: { fr: "Performance commerciale", en: "Sales performance" },
     title: {
       fr: "Pilotage prédictif de la performance",

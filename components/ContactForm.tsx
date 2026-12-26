@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Dictionary } from "@/lib/i18n";
 
 const inputCls =
-  "w-full rounded-xl border border-navy-200 bg-white px-4 py-2.5 text-sm text-navy-800 placeholder:text-navy-300 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-navy-600 dark:bg-navy-900 dark:text-white dark:placeholder:text-navy-400";
+  "w-full rounded-[4px] border border-navy-300 bg-white px-4 py-3.5 text-base text-navy-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-navy-400 dark:bg-navy-900 dark:text-white";
 const labelCls =
   "mb-1.5 block text-sm font-medium text-navy-700 dark:text-navy-100";
 
@@ -41,7 +41,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-blue-500/30 bg-blue-500/5 p-8 text-center dark:border-cyan-400/30 dark:bg-cyan-400/5"
+        className="arc-tr bg-navy-50 p-8 sm:p-12 dark:bg-navy-900"
       >
         <p className="text-lg font-semibold text-navy-800 dark:text-white">
           {f.success}
@@ -96,11 +96,21 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
         </div>
       </div>
 
-      <fieldset className="mt-8">
-        <legend className="mb-4 text-sm font-semibold uppercase tracking-wider text-navy-400 dark:text-navy-300">
+      <div className="mt-5">
+        <label htmlFor="description" className={labelCls}>
+          {f.description}
+        </label>
+        <textarea id="description" name="description" rows={5} className={inputCls} />
+      </div>
+
+      <details className="group mt-6">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-2 font-semibold text-blue-600 [&::-webkit-details-marker]:hidden dark:text-cyan-400">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M12 4v16M4 12h16" />
+          </svg>
           {f.optionalSection}
-        </legend>
-        <div className="grid gap-5 sm:grid-cols-2">
+        </summary>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="role" className={labelCls}>
               {f.role}
@@ -126,12 +136,6 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
               ))}
             </select>
           </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="description" className={labelCls}>
-              {f.description}
-            </label>
-            <textarea id="description" name="description" rows={5} className={inputCls} />
-          </div>
           <div>
             <label htmlFor="deadline" className={labelCls}>
               {f.deadline}
@@ -151,9 +155,9 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
             <input id="budget" name="budget" className={inputCls} />
           </div>
         </div>
-      </fieldset>
+      </details>
 
-      <p className="mt-6 text-xs leading-relaxed text-navy-400 dark:text-navy-300">
+      <p className="mt-6 text-sm leading-relaxed text-navy-500 dark:text-navy-200">
         {f.privacy}
       </p>
 
@@ -166,7 +170,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="gradient-brand mt-6 w-full rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="btn btn-ink mt-8 w-full sm:w-auto"
       >
         {status === "submitting" ? f.submitting : f.submit}
       </button>

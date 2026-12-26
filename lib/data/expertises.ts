@@ -1,11 +1,19 @@
 import type { Locale } from "@/lib/i18n/config";
+import type { PhotoName } from "@/components/Photo";
 
 type Localized = Record<Locale, string>;
 type LocalizedList = Record<Locale, string[]>;
 
 export interface Expertise {
   slug: string;
-  icon: string;
+  /** Photo plein écran, et sa version recadrée pour les lignes illustrées. */
+  photo: PhotoName;
+  card: PhotoName;
+  color: string;
+  /** Cadrage horizontal de la photo sur mobile, en %. */
+  m: number;
+  /** Libellé court, pour les tuiles et la navigation. */
+  short: Localized;
   title: Localized;
   tagline: Localized;
   services: LocalizedList;
@@ -14,7 +22,11 @@ export interface Expertise {
 export const expertises: Expertise[] = [
   {
     slug: "conseil-pilotage",
-    icon: "compass",
+    photo: "duo-dossier",
+    card: "duo-dossier-carte",
+    color: "#22c8f5",
+    m: 90,
+    short: { fr: "Conseil & pilotage", en: "Advisory & leadership" },
     title: {
       fr: "Conseil & pilotage Data / IA",
       en: "Data / AI advisory & program leadership",
@@ -48,7 +60,11 @@ export const expertises: Expertise[] = [
   },
   {
     slug: "amoa-data-ia",
-    icon: "bridge",
+    photo: "schema-tableau",
+    card: "schema-tableau-carte",
+    color: "#1e6ff2",
+    m: 88,
+    short: { fr: "AMOA Data & IA", en: "Business analysis" },
     title: {
       fr: "AMOA Data & IA",
       en: "Data & AI business analysis",
@@ -80,7 +96,11 @@ export const expertises: Expertise[] = [
   },
   {
     slug: "gouvernance-qualite",
-    icon: "shield",
+    photo: "laboratoire",
+    card: "laboratoire-carte",
+    color: "#8a55e8",
+    m: 92,
+    short: { fr: "Gouvernance & qualité", en: "Governance & quality" },
     title: {
       fr: "Gouvernance & qualité des données",
       en: "Data governance & quality",
@@ -112,7 +132,11 @@ export const expertises: Expertise[] = [
   },
   {
     slug: "transformation-migration",
-    icon: "arrows",
+    photo: "serveurs",
+    card: "serveurs-carte",
+    color: "#8a55e8",
+    m: 100,
+    short: { fr: "Migration de systèmes", en: "System migration" },
     title: {
       fr: "Transformation & migration des systèmes",
       en: "System transformation & migration",
@@ -142,7 +166,11 @@ export const expertises: Expertise[] = [
   },
   {
     slug: "bi-performance",
-    icon: "chart",
+    photo: "tableau-de-bord",
+    card: "tableau-de-bord-carte",
+    color: "#e8318a",
+    m: 84,
+    short: { fr: "BI & performance", en: "BI & performance" },
     title: {
       fr: "BI & pilotage de la performance",
       en: "BI & performance management",
@@ -174,7 +202,11 @@ export const expertises: Expertise[] = [
   },
   {
     slug: "ia-metiers",
-    icon: "spark",
+    photo: "developpeur",
+    card: "developpeur-carte",
+    color: "#e8318a",
+    m: 100,
+    short: { fr: "IA appliquée", en: "Applied AI" },
     title: {
       fr: "IA appliquée aux métiers",
       en: "Applied AI for business",
@@ -212,7 +244,11 @@ export const expertises: Expertise[] = [
   },
   {
     slug: "conduite-changement",
-    icon: "people",
+    photo: "atelier-ecran",
+    card: "atelier-ecran-carte",
+    color: "#f7941d",
+    m: 92,
+    short: { fr: "Conduite du changement", en: "Change management" },
     title: {
       fr: "Conduite du changement & acculturation",
       en: "Change management & enablement",

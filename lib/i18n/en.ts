@@ -16,6 +16,7 @@ export const en: Dictionary = {
     contact: "Contact",
   },
   common: {
+    mainNav: "Main navigation",
     bookCall: "Book a 30-minute call",
     bookCallShort: "Book a call",
     downloadPdf: "Download the overview",
@@ -24,7 +25,6 @@ export const en: Dictionary = {
     viewAll: "View all",
     readMore: "Read the article",
     back: "Back",
-    themeToggle: "Toggle light / dark theme",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     languageSwitch: "Switch language",
@@ -33,80 +33,66 @@ export const en: Dictionary = {
   home: {
     hero: {
       title: "Turning Data and AI complexity into decisions and results.",
-      text1:
-        "Data and AI transformations take more than technology. They demand a clear vision, disciplined delivery leadership, and the ability to align business teams, technical teams and strategic priorities.",
-      text2:
-        "CLARIDATA helps organizations frame, steer and deliver their Data and AI transformations.",
-      ctaSecondary: "Explore our expertise",
-      signature: "Advisory and decision leadership, powered by data.",
+      /** Le même titre, découpé pour l'affichage. */
+      titleLines: ["Turning Data", "and AI complexity", "into decisions", "and results."],
+      pause: "Pause the slideshow",
+      play: "Resume the slideshow",
+      text: "Advisory and decision leadership, powered by data.",
+      ctaSecondary: "Explore our expertise"
     },
-    problem: {
-      title:
-        "Data and AI transformations get complex the moment they need to deliver tangible results.",
-      cards: [
+    method: {
+      title: "From ambition to tangible results.",
+      steps: [
         {
           title: "Frame",
-          text: "Turn a Data or AI ambition into a clear, actionable roadmap.",
+          text: "An ambition becomes a roadmap."
         },
         {
           title: "Align",
-          text: "Bring business lines, IT, Data teams and partners to the same table.",
+          text: "Business, IT and Data move together."
         },
         {
           title: "Steer",
-          text: "Stay on course for cost, schedule, quality and business value.",
+          text: "Cost, schedule, quality: kept on course."
         },
         {
           title: "Deliver",
-          text: "Move from experimentation to solutions that are adopted and operational.",
-        },
-      ],
-    },
-    value: {
-      title:
-        "At the intersection of strategy, business, technology and execution.",
-      message:
-        "CLARIDATA operates where transformations require business understanding, Data & AI expertise and delivery leadership — all at once.",
-      diagram: {
-        business: "Business goals",
-        strategy: "Strategy",
-        data: "Data",
-        ai: "AI",
-        steering: "Delivery",
-        results: "Results",
-      },
+          text: "An experiment becomes a solution people use."
+        }
+      ]
     },
     expertisesSection: {
-      title: "Complementary expertise to move your transformations forward.",
-      viewAll: "Explore all areas of expertise",
+      discover: "Explore this expertise",
+      title: "Seven areas of expertise to move your transformations forward.",
+      viewAll: "All areas of expertise"
     },
     why: {
       title: "Expertise that connects vision to execution.",
       pillars: [
         {
-          title: "Strategic vision",
-          text: "Understand the business stakes before talking technology.",
+          title: "Strategy",
+          text: "Business stakes before technology."
         },
         {
-          title: "Data & AI expertise",
-          text: "Master both the technical and the functional dimensions.",
+          title: "Data & AI",
+          text: "Technical and functional command."
         },
         {
-          title: "Delivery leadership",
-          text: "Structure decisions, priorities and accountabilities.",
+          title: "Business",
+          text: "Solutions people genuinely use."
         },
         {
-          title: "Adoption",
-          text: "Make sure solutions are genuinely used in the field.",
-        },
-      ],
+          title: "Delivery",
+          text: "Clear decisions, priorities and roles."
+        }
+      ]
     },
     stats: {
-      title: "Experience built in the field.",
+      title: "Experience built in the field."
     },
     cases: {
       title: "Transformations steered end to end.",
-      viewAll: "View all case studies",
+      viewAll: "All case studies"
     },
     faq: {
       title: "Frequently asked questions",
@@ -145,16 +131,14 @@ export const en: Dictionary = {
     },
     finalCta: {
       title: "A complex Data or AI initiative to structure?",
-      text: "Let's spend 30 minutes understanding your challenges and identifying the first concrete steps.",
+      text: "30 minutes to understand your challenges and identify the first concrete steps.",
     },
   },
   expertisesPage: {
     metaTitle: "Expertise — Advisory, business analysis, governance, BI and AI",
     metaDescription:
       "Data/AI advisory and program leadership, business analysis, data governance and quality, system migrations, BI, applied AI and change management.",
-    title: "Complementary expertise to move your transformations forward.",
-    intro:
-      "From strategy to adoption, CLARIDATA covers the full life cycle of a Data or AI transformation.",
+    title: "Seven areas of expertise, from strategy to adoption.",
     servicesLabel: "Typical engagements",
   },
   realisationsPage: {
@@ -163,7 +147,7 @@ export const en: Dictionary = {
       "Real-world Data and AI transformations: system migrations, Data platform build-up, AI for customer service, predictive performance management.",
     title: "Transformations steered end to end.",
     intro:
-      "A representative selection of engagements on complex Data and AI transformations. For confidentiality reasons, clients remain anonymous.",
+      "For confidentiality reasons, clients remain anonymous.",
     challenge: "Challenge",
     intervention: "Engagement",
     result: "Outcome",
@@ -174,7 +158,7 @@ export const en: Dictionary = {
       "Microsoft Fabric, Azure, Power BI, Dataiku, Salesforce, SAP, Python… The technologies CLARIDATA works with, organized by usage.",
     title: "Technology in service of business goals.",
     intro:
-      "Technology is never an end in itself. CLARIDATA mobilizes the right tools for each context, in service of business outcomes.",
+      "Never an end in itself: the right tool for each context.",
     contextLabel: "Typical usage",
   },
   insightsPage: {
@@ -182,8 +166,7 @@ export const en: Dictionary = {
     metaDescription:
       "Perspectives and lessons learned on Data, AI and organizational transformation.",
     title: "Insights",
-    subtitle:
-      "Perspectives and lessons learned on Data, AI and organizational transformation.",
+    subtitle: "Lessons learned on Data, AI and transformation.",
     published: "Published on",
     backToList: "All articles",
     minRead: "min read",
@@ -193,10 +176,9 @@ export const en: Dictionary = {
     metaDescription:
       "A complex Data or AI initiative to structure? Let's spend 30 minutes understanding your challenges and identifying the first concrete steps.",
     title: "A complex Data or AI initiative to structure?",
-    text: "Let's spend 30 minutes understanding your challenges and identifying the first concrete steps.",
-    calendarTitle: "Book a slot directly",
-    calendarText:
-      "Data & AI discovery call — 30 minutes. Pick the slot that works for you.",
+    text: "30 minutes to understand your challenges and identify the first concrete steps.",
+    calendarTitle: "Book a slot",
+    calendarText: "Data & AI discovery call",
     formTitle: "Or send us a message",
     form: {
       name: "Name",
@@ -221,7 +203,7 @@ export const en: Dictionary = {
       orgSize: "Organization size",
       budget: "Indicative budget",
       required: "required",
-      optionalSection: "To better prepare our call (optional)",
+      optionalSection: "Tell us more about the project (optional)",
       submit: "Send message",
       submitting: "Sending…",
       privacy:
@@ -238,9 +220,16 @@ export const en: Dictionary = {
       "CLARIDATA was founded by Steve Chemi, a Data & AI consultant specialized in steering complex transformations, data governance, Business Intelligence and applied AI.",
     title: "The expertise behind CLARIDATA",
     paragraphs: [
-      "CLARIDATA was founded by Steve Chemi, a Data & AI consultant specialized in steering complex transformations, data governance, Business Intelligence and applied AI.",
-      "His background combines hands-on technical expertise in Data and AI with significant experience in program leadership, team coordination and support of business executives.",
-      "His track record includes Data & AI program leadership, enterprise system migrations, data governance and the delivery of business applications.",
+      "CLARIDATA was founded by Steve Chemi, a Data & AI consultant specialized in steering complex transformations.",
+      "Two strengths combined: hands-on technical expertise, and leadership of programs, teams and business stakeholders.",
+    ],
+    fields: [
+      "Data & AI program leadership",
+      "Data governance",
+      "Business Intelligence",
+      "Applied AI",
+      "System migration",
+      "Business applications",
     ],
     linkedinCta: "Follow CLARIDATA on LinkedIn",
   },

@@ -30,6 +30,11 @@ function postsDir(locale: Locale) {
   return path.join(contentRoot, locale);
 }
 
+/** Espace insécable avant la ponctuation double, pour éviter un « ? » isolé en fin de titre. */
+function tidy(text: string): string {
+  return text.replace(/ ([?!:;»])/g, "\u00a0$1");
+}
+
 function computeReadingMinutes(markdown: string): number {
   const words = markdown.split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
@@ -47,8 +52,8 @@ export function getPosts(locale: Locale): PostMeta[] {
       const { data, content } = matter(raw);
       return {
         slug,
-        title: data.title ?? slug,
-        summary: data.summary ?? "",
+        title: tidy(data.title ?? slug),
+        summary: tidy(data.summary ?? ""),
         category: data.category ?? "",
         tags: data.tags ?? [],
         date: data.date ?? "",
@@ -71,8 +76,8 @@ export async function getPost(locale: Locale, slug: string): Promise<Post | null
   const processed = await remark().use(html).process(content);
   return {
     slug,
-    title: data.title ?? slug,
-    summary: data.summary ?? "",
+    title: tidy(data.title ?? slug),
+    summary: tidy(data.summary ?? ""),
     category: data.category ?? "",
     tags: data.tags ?? [],
     date: data.date ?? "",

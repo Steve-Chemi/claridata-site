@@ -19,15 +19,17 @@ export function LangSwitcher({
     <nav aria-label={label} className="flex items-center gap-1 text-sm font-medium">
       {locales.map((l, i) => (
         <span key={l} className="flex items-center">
-          {i > 0 && <span className="mx-1 text-navy-200 dark:text-navy-600">/</span>}
+          {i > 0 && <span className="mx-1 opacity-40" aria-hidden="true">/</span>}
           {l === locale ? (
-            <span aria-current="true" className="text-blue-500 dark:text-cyan-400">
+            <span aria-current="true" className="font-bold">
               {l.toUpperCase()}
             </span>
           ) : (
             <Link
               href={`/${l}${rest}`}
-              className="text-navy-400 transition hover:text-blue-500 dark:text-navy-300 dark:hover:text-cyan-400"
+              data-gate="off"
+              hrefLang={l}
+              className="opacity-80 transition hover:opacity-100 hover:underline hover:decoration-cyan-400 hover:decoration-2 hover:underline-offset-4"
             >
               {l.toUpperCase()}
             </Link>

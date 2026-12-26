@@ -11,8 +11,8 @@ export const stats: Stat[] = [
     value: 7,
     suffix: "+",
     label: {
-      fr: "ans d'expérience Data & IA",
-      en: "years of Data & AI experience",
+      fr: "ans de Data & IA",
+      en: "years in Data & AI",
     },
   },
   {
@@ -27,16 +27,16 @@ export const stats: Stat[] = [
     value: 2,
     suffix: "",
     label: {
-      fr: "migrations majeures de systèmes d'entreprise",
-      en: "major enterprise system migrations",
+      fr: "migrations majeures",
+      en: "major migrations",
     },
   },
   {
     value: 10,
     suffix: "+",
     label: {
-      fr: "projets IA pilotés sur un périmètre",
-      en: "AI projects steered on a single scope",
+      fr: "projets IA pilotés",
+      en: "AI projects steered",
     },
   },
   {
@@ -51,7 +51,7 @@ export const stats: Stat[] = [
     value: 5,
     suffix: "",
     label: {
-      fr: "secteurs d'activité couverts",
+      fr: "secteurs couverts",
       en: "industries covered",
     },
   },

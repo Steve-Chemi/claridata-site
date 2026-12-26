@@ -1,0 +1,234 @@
+{
+ "maquette-urbaine": {
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "equipe-table": {
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "entretien-direction": {
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "ingenieur-terrain": {
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "laboratoire": {
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "serveurs": {
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "developpeur": {
+  "width": 1344,
+  "height": 756,
+  "widths": [
+   640,
+   1024,
+   1344
+  ]
+ },
+ "bras-robotise": {
+  "width": 832,
+  "height": 1248,
+  "widths": [
+   640,
+   832
+  ]
+ },
+ "passerelles": {
+  "width": 832,
+  "height": 1248,
+  "widths": [
+   640,
+   832
+  ]
+ },
+ "service-client": {
+  "width": 864,
+  "height": 1152,
+  "widths": [
+   640,
+   864
+  ]
+ },
+ "train": {
+  "width": 832,
+  "height": 1248,
+  "widths": [
+   640,
+   832
+  ]
+ },
+ "atrium": {
+  "width": 1024,
+  "height": 1024,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "foret": {
+  "width": 1024,
+  "height": 1024,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "duo-dossier": {
+  "width": 1820,
+  "height": 1024,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1820
+  ]
+ },
+ "schema-tableau": {
+  "width": 1820,
+  "height": 1024,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1820
+  ]
+ },
+ "tableau-de-bord": {
+  "width": 1820,
+  "height": 1024,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1820
+  ]
+ },
+ "atelier-ecran": {
+  "width": 1820,
+  "height": 1024,
+  "widths": [
+   640,
+   1024,
+   1600,
+   1820
+  ]
+ },
+ "microscope": {
+  "width": 1479,
+  "height": 832,
+  "widths": [
+   640,
+   1024,
+   1479
+  ]
+ },
+ "duo-dossier-carte": {
+  "width": 1024,
+  "height": 704,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "schema-tableau-carte": {
+  "width": 1024,
+  "height": 704,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "laboratoire-carte": {
+  "width": 846,
+  "height": 581,
+  "widths": [
+   640,
+   846
+  ]
+ },
+ "serveurs-carte": {
+  "width": 806,
+  "height": 554,
+  "widths": [
+   640,
+   806
+  ]
+ },
+ "tableau-de-bord-carte": {
+  "width": 1024,
+  "height": 704,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "developpeur-carte": {
+  "width": 806,
+  "height": 554,
+  "widths": [
+   640,
+   806
+  ]
+ },
+ "atelier-ecran-carte": {
+  "width": 1024,
+  "height": 704,
+  "widths": [
+   640,
+   1024
+  ]
+ },
+ "entretien-direction-carte": {
+  "width": 806,
+  "height": 554,
+  "widths": [
+   640,
+   806
+  ]
+ },
+ "atrium-carte": {
+  "width": 1024,
+  "height": 704,
+  "widths": [
+   640,
+   1024
+  ]
+ }
+}

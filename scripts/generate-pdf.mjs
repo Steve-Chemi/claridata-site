@@ -40,9 +40,13 @@ function sectionTitle(text, y) {
 }
 
 function footer(pageNum) {
+  // Sans marge basse le temps du pied de page : pdfkit ajouterait sinon une page vide
+  const bottom = doc.page.margins.bottom;
+  doc.page.margins.bottom = 0;
   doc.font("Helvetica").fontSize(8).fillColor(GREY);
   doc.text("CLARIDATA — Conseil et pilotage de la décision par la donnée — contact@claridata.fr — claridata.fr", MARGIN, A4[1] - 42, { width: CONTENT_W, align: "center" });
-  doc.text(String(pageNum), A4[0] - MARGIN, A4[1] - 42, { align: "right" });
+  doc.text(String(pageNum), MARGIN, A4[1] - 42, { width: CONTENT_W, align: "right" });
+  doc.page.margins.bottom = bottom;
 }
 
 /* ───────────── Page 1 — Couverture ───────────── */

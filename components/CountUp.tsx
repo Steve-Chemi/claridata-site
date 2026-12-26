@@ -1,63 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-/** Compteur animé au scroll pour les chiffres clés. */
-export function CountUp({
-  value,
-  suffix = "",
-  duration = 1400,
-}: {
-  value: number;
-  suffix?: string;
-  duration?: number;
-}) {
+/** Le nombre final est dans le HTML ; il défile une seule fois, à l'arrivée à l'écran. */
+export function CountUp({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setDisplay(value);
-      return;
-    }
-
-    let called = false;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        called = true;
-        if (!entries.some((e) => e.isIntersecting)) return;
-        observer.disconnect();
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
         const start = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min((now - start) / duration, 1);
-          // easing easeOutCubic
-          const eased = 1 - Math.pow(1 - p, 3);
-          setDisplay(Math.round(eased * value));
-          if (p < 1) requestAnimationFrame(tick);
+        const step = (now: number) => {
+          const p = Math.min((now - start) / 1300, 1);
+          el.textContent = String(Math.round(value * (1 - (1 - p) ** 3)));
+          if (p < 1) frame = requestAnimationFrame(step);
         };
-        requestAnimationFrame(tick);
+        frame = requestAnimationFrame(step);
       },
-      { threshold: 0.4 }
+      { threshold: 0.5 }
     );
-    observer.observe(el);
-    // Si l'observer ne répond pas (environnement dégradé), afficher la valeur finale.
-    const fallback = setTimeout(() => {
-      if (!called) setDisplay(value);
-    }, 800);
+    seen.observe(el);
     return () => {
-      observer.disconnect();
-      clearTimeout(fallback);
+      seen.disconnect();
+      cancelAnimationFrame(frame);
+      el.textContent = String(value);
     };
-  }, [value, duration]);
-
+  }, [value]);
   return (
-    <span ref={ref}>
-      {display}
+    <>
+      <span ref={ref}>{value}</span>
       {suffix}
-    </span>
+    </>
   );
 }

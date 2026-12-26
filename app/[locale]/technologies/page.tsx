@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
+import { getDictionary, isLocale } from "@/lib/i18n";
 import { techCategories } from "@/lib/data/technologies";
-import { Reveal } from "@/components/Reveal";
-import { CtaLink } from "@/components/CtaLink";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { techLogo } from "@/lib/data/tech-logos";
+import { PageHero } from "@/components/PageHero";
+import { BookingPanel } from "@/components/BookingPanel";
 import { buildMetadata } from "@/lib/seo";
-import { CalendarIcon } from "@/components/icons";
+
+const tones = ["cyan", "blue", "violet", "magenta", "orange", "navy"];
 
 export async function generateMetadata({
   params,
@@ -33,67 +34,56 @@ export default async function TechnologiesPage({
 
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHero
+        crumbs={[
           { name: dict.nav.home, href: `/${locale}` },
           { name: dict.nav.technologies, href: `/${locale}/technologies` },
         ]}
+        title={dict.technologiesPage.title}
+        text={dict.technologiesPage.intro}
+        photo="serveurs"
+        m={100}
       />
-      <section className="py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h1 className="font-display max-w-3xl text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">
-            {dict.technologiesPage.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-navy-600 dark:text-navy-100/90">
-            {dict.technologiesPage.intro}
-          </p>
-        </div>
-      </section>
 
-      <section className="pb-16">
-        <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6">
-          {techCategories.map((cat) => (
-            <Reveal key={cat.slug}>
-              <div>
-                <h2 className="font-display text-xl font-bold text-navy-800 dark:text-white">
-                  {cat.title[locale]}
-                </h2>
-                <div className="gradient-brand mt-2 h-1 w-12 rounded-full" aria-hidden="true" />
-                <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                  {cat.items.map((tech) => (
-                    <li key={`${cat.slug}-${tech.name}`}>
-                      {/* Carte : nom visible, contexte révélé au survol / focus */}
-                      <div
-                        tabIndex={0}
-                        className="group relative h-full rounded-2xl border border-navy-100 bg-white p-5 shadow-sm outline-none transition hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-md focus-visible:border-blue-500 dark:border-navy-700 dark:bg-navy-900 dark:hover:border-cyan-400/40"
-                      >
-                        <p className="font-display text-sm font-semibold text-navy-800 dark:text-white">
-                          {tech.name}
-                        </p>
-                        <p className="mt-1 text-xs font-medium uppercase tracking-wider text-navy-400 dark:text-navy-300">
-                          {cat.title[locale]}
-                        </p>
-                        <p className="mt-2 hidden text-xs leading-relaxed text-navy-600 group-hover:block group-focus-visible:block dark:text-navy-100/80">
-                          {tech.context[locale]}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <div className="wrap space-y-16 py-20 lg:space-y-24 lg:py-32">
+        {techCategories.map((cat, i) => (
+          <section key={cat.slug} className="grid gap-6 lg:grid-cols-[1fr_3fr] lg:gap-10">
+            <h2 className="display text-2xl text-navy-800 sm:text-3xl dark:text-white">{cat.title[locale]}</h2>
+            <ul className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${cat.items.length > 5 ? "xl:grid-cols-6" : "xl:grid-cols-5"}`}>
+              {cat.items.map((tech) => {
+                const logo = techLogo(tech.name);
+                return (
+                  /* Le contexte d'usage recouvre la tuile au survol, au focus clavier ou au toucher */
+                  <li
+                    key={tech.name}
+                    tabIndex={0}
+                    className="group relative flex aspect-square flex-col items-center justify-center gap-5 overflow-hidden rounded-lg rounded-tr-[2.75rem] bg-navy-50 p-4 text-navy-800 dark:bg-navy-900 dark:text-white"
+                  >
+                    {logo.path ? (
+                      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="currentColor" aria-hidden="true">
+                        <path d={logo.path} />
+                      </svg>
+                    ) : (
+                      <span className="display flex h-12 items-center text-3xl sm:h-14 sm:text-4xl" aria-hidden="true">
+                        {logo.letters}
+                      </span>
+                    )}
+                    <span className="text-center text-sm font-semibold">{tech.name}</span>
+                    <span
+                      data-tone={tones[i % tones.length]}
+                      className="absolute inset-0 flex items-end p-4 text-sm font-semibold leading-snug opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 sm:p-5 sm:text-base"
+                    >
+                      {tech.context[locale]}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
 
-      <section className="pb-20">
-        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-          <CtaLink href={externalLinks.booking} external>
-            <CalendarIcon className="h-4 w-4" />
-            {dict.common.bookCall}
-          </CtaLink>
-        </div>
-      </section>
+      <BookingPanel dict={dict} />
     </>
   );
 }

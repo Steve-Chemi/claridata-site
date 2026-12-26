@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getDictionary, isLocale, locales, externalLinks } from "@/lib/i18n";
+import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { getPost, getPosts, formatDate } from "@/lib/posts";
 import { expertises } from "@/lib/data/expertises";
-import { articleToExpertise } from "@/lib/data/related";
-import { CtaLink } from "@/components/CtaLink";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { articlePhoto, articleToExpertise } from "@/lib/data/related";
+import { Photo } from "@/components/Photo";
+import { ArticleCover } from "@/components/ArticleCover";
+import { BookingPanel } from "@/components/BookingPanel";
+import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, blogPostingJsonLd } from "@/lib/seo";
-import { CalendarIcon, ArrowRight } from "@/components/icons";
 
 export async function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -48,17 +50,10 @@ export default async function InsightPostPage({
   const relatedExpertise = expertises.find((e) => e.slug === articleToExpertise[slug]);
   const relatedPosts = getPosts(locale)
     .filter((p) => p.slug !== slug)
-    .slice(0, 3);
+    .slice(0, 2);
 
   return (
-    <article className="py-16 md:py-20">
-      <Breadcrumbs
-        items={[
-          { name: dict.nav.home, href: `/${locale}` },
-          { name: dict.nav.insights, href: `/${locale}/insights` },
-          { name: post.title, href: `/${locale}/insights/${slug}` },
-        ]}
-      />
+    <>
       <JsonLd
         data={blogPostingJsonLd({
           locale,
@@ -70,102 +65,90 @@ export default async function InsightPostPage({
           image: post.ogImage ?? post.image,
         })}
       />
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <Link
-          href={`/${locale}/insights`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-500 hover:text-violet-500 dark:text-cyan-400"
+      <article>
+        <PageHero
+          crumbs={[
+            { name: dict.nav.home, href: `/${locale}` },
+            { name: dict.nav.insights, href: `/${locale}/insights` },
+            { name: post.title, href: `/${locale}/insights/${slug}` },
+          ]}
+          title={post.title}
+          photo={articlePhoto(slug).photo}
+          media={
+            post.image && (
+              <span className="cover">
+                <Image src={post.image} alt="" fill sizes="100vw" preload className="object-cover" />
+              </span>
+            )
+          }
         >
-          <ArrowRight className="h-3.5 w-3.5 rotate-180" />
-          {dict.insightsPage.backToList}
-        </Link>
-
-        <p className="mt-8 text-xs font-semibold uppercase tracking-wider text-magenta-500">
-          {post.category}
-        </p>
-        <h1 className="font-display mt-3 text-3xl font-bold leading-tight text-navy-800 sm:text-4xl dark:text-white">
-          {post.title}
-        </h1>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-navy-400 dark:text-navy-300">
-          <span>{post.author}</span>
-          <span aria-hidden="true">·</span>
-          <time dateTime={post.date}>
-            {dict.insightsPage.published} {formatDate(post.date, locale)}
-          </time>
-          <span aria-hidden="true">·</span>
-          <span>
+          <p className="mt-6 text-navy-100">
+            {post.author}, <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+            <br />
             {post.readingMinutes} {dict.insightsPage.minRead}
-          </span>
+          </p>
+        </PageHero>
+
+        <div className="mx-auto max-w-3xl px-5 pb-24 pt-6 sm:px-8 lg:pb-32">
+          <p className="mt-14 font-display text-2xl font-semibold leading-snug text-navy-800 dark:text-white">
+            {post.summary}
+          </p>
+          <div
+            className="prose-insights mt-10"
+            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+          />
+
+          {relatedExpertise && (
+            <Link
+              href={`/${locale}/expertises#${relatedExpertise.slug}`}
+              className="group arc-tr mt-16 grid overflow-hidden bg-navy-800 text-white sm:grid-cols-[1fr_1.1fr]"
+            >
+              <span className="zoom order-last overflow-hidden">
+                <Photo
+                  name={relatedExpertise.card}
+                  sizes="(min-width: 640px) 25rem, 100vw"
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="flex flex-col items-start justify-center p-7 sm:p-9">
+                <span className="display text-2xl sm:text-3xl">{relatedExpertise.short[locale]}</span>
+                <span className="lk lk-sm mt-4">{dict.home.expertisesSection.discover}</span>
+              </span>
+            </Link>
+          )}
         </div>
+      </article>
 
-        <div
-          className="prose-insights mt-10"
-          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-        />
-
-        {post.tags.length > 0 && (
-          <ul className="mt-10 flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border border-navy-100 px-3 py-1 text-xs font-medium text-navy-500 dark:border-navy-600 dark:text-navy-200"
-              >
-                {tag}
+      {relatedPosts.length > 0 && (
+        <section className="wrap pb-24 lg:pb-32">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display text-3xl text-navy-800 sm:text-[2.75rem] dark:text-white">
+              {locale === "fr" ? "Articles liés" : "Related articles"}
+            </h2>
+            <Link href={`/${locale}/insights`} className="lk">
+              {dict.insightsPage.backToList}
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2">
+            {relatedPosts.map((p, i) => (
+              <li key={p.slug}>
+                <Link href={`/${locale}/insights/${p.slug}`} className="group block">
+                  <ArticleCover
+                    post={p}
+                    sizes="(min-width: 640px) 45vw, 100vw"
+                    className={i % 2 ? "arc-tr" : "arc-bl"}
+                  />
+                  <h3 className="mt-6 text-balance font-display text-xl font-bold leading-snug tracking-tight text-navy-800 decoration-cyan-400 decoration-[3px] underline-offset-[6px] group-hover:underline sm:text-2xl dark:text-white">
+                    {p.title}
+                  </h3>
+                </Link>
               </li>
             ))}
           </ul>
-        )}
+        </section>
+      )}
 
-        {relatedExpertise && (
-          <div className="mt-10 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6 dark:border-cyan-400/20 dark:bg-cyan-400/5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-500 dark:text-cyan-400">
-              {locale === "fr" ? "Expertise liée" : "Related expertise"}
-            </p>
-            <Link
-              href={`/${locale}/expertises#${relatedExpertise.slug}`}
-              className="mt-2 inline-flex items-center gap-1.5 font-display text-lg font-semibold text-navy-800 transition hover:text-blue-500 dark:text-white dark:hover:text-cyan-400"
-            >
-              {relatedExpertise.title[locale]}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <p className="mt-1 text-sm text-navy-600 dark:text-navy-100/80">
-              {relatedExpertise.tagline[locale]}
-            </p>
-          </div>
-        )}
-
-        {relatedPosts.length > 0 && (
-          <div className="mt-12 border-t border-navy-100 pt-8 dark:border-navy-700">
-            <p className="text-xs font-semibold uppercase tracking-wider text-navy-400 dark:text-navy-300">
-              {locale === "fr" ? "Articles liés" : "Related articles"}
-            </p>
-            <ul className="mt-4 space-y-3">
-              {relatedPosts.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/${locale}/insights/${p.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-500 transition hover:text-violet-500 dark:text-cyan-400 dark:hover:text-cyan-300"
-                  >
-                    {p.title}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <div className="mt-12 rounded-3xl bg-navy-50/80 p-8 text-center dark:bg-navy-900/60">
-          <p className="font-display text-lg font-semibold text-navy-800 dark:text-white">
-            {dict.home.finalCta.title}
-          </p>
-          <div className="mt-5">
-            <CtaLink href={externalLinks.booking} external>
-              <CalendarIcon className="h-4 w-4" />
-              {dict.common.bookCall}
-            </CtaLink>
-          </div>
-        </div>
-      </div>
-    </article>
+      <BookingPanel dict={dict} />
+    </>
   );
 }

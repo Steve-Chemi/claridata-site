@@ -1,5 +1,6 @@
 import type { LegalSection } from "@/lib/data/legal";
-import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
+import type { Crumb } from "./Breadcrumbs";
+import { PageHero } from "./PageHero";
 
 export function LegalPage({
   title,
@@ -11,27 +12,20 @@ export function LegalPage({
   breadcrumbs: Crumb[];
 }) {
   return (
-    <section className="py-16 md:py-20">
-      <Breadcrumbs items={breadcrumbs} />
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <h1 className="font-display text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">
-          {title}
-        </h1>
-        <div className="mt-10 space-y-10">
-          {sections.map((s) => (
-            <div key={s.heading}>
-              <h2 className="font-display text-xl font-semibold text-navy-800 dark:text-white">
-                {s.heading}
-              </h2>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-navy-600 dark:text-navy-100/85">
-                {s.paragraphs.map((p) => (
-                  <p key={p.slice(0, 40)}>{p}</p>
-                ))}
-              </div>
+    <>
+      <PageHero crumbs={breadcrumbs} title={title} />
+      <div className="wrap space-y-12 py-20">
+        {sections.map((s) => (
+          <section key={s.heading} className="grid gap-3 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+            <h2 className="font-display text-xl font-semibold text-navy-800 dark:text-white">{s.heading}</h2>
+            <div className="max-w-2xl space-y-3 leading-relaxed text-navy-600 dark:text-navy-100">
+              {s.paragraphs.map((p) => (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ))}
             </div>
-          ))}
-        </div>
+          </section>
+        ))}
       </div>
-    </section>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./site.css" layer(components);
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -31,16 +32,6 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-dash: dash 4s linear infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -240; }
-  }
 }
 
 :root {
@@ -48,6 +39,22 @@
 }
 .dark {
   color-scheme: dark;
+  /* Mode sombre en noir neutre : l'échelle « navy » y devient une échelle de gris */
+  --color-navy-50: #f5f5f5;
+  --color-navy-100: #dcdcdc;
+  --color-navy-200: #b4b4b4;
+  --color-navy-300: #8f8f8f;
+  --color-navy-400: #737373;
+  --color-navy-500: #5c5c5c;
+  --color-navy-600: #404040;
+  --color-navy-700: #2e2e2e;
+  --color-navy-800: #1c1c1c;
+  --color-navy-900: #121212;
+  --color-navy-950: #000;
+  --night: #000;
+  --veil: 0 0 0;
+  --ink: #0a0a0a;
+  --soft: #d0d0d0;
 }
 
 html {
@@ -70,33 +77,49 @@ body {
   color: transparent;
 }
 
-/* Apparition au scroll (désactivée si prefers-reduced-motion) */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* ─── Tons : les aplats issus des barres du logo ───
+   --t-bg fond · --t-fg texte */
+[data-tone] {
+  background-color: var(--t-bg);
+  color: var(--t-fg);
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+[data-tone="navy"]    { --t-bg: #141d4c; --t-fg: #fff; }
+[data-tone="blue"]    { --t-bg: #155ad1; --t-fg: #fff; }
+[data-tone="violet"]  { --t-bg: #6428c4; --t-fg: #fff; }
+[data-tone="magenta"] { --t-bg: #c9226f; --t-fg: #fff; }
+[data-tone="orange"]  { --t-bg: #f7941d; --t-fg: #141d4c; }
+[data-tone="cyan"]    { --t-bg: #22c8f5; --t-fg: #141d4c; }
+[data-tone="light"]   { --t-bg: #eef1fa; --t-fg: #141d4c; }
+.dark [data-tone="navy"] { --t-bg: #2e2e2e; }
+.dark [data-tone="light"] { --t-bg: #121212; --t-fg: #fff; }
+
+/* Texte d'affichage */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
 }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
+:focus-visible { outline: 2px solid #1e6ff2; outline-offset: 3px; }
+.dark :focus-visible,
+[data-bar="dark"] :focus-visible { outline-color: #22c8f5; }
+
 /* Contenu riche des articles */
 .prose-insights {
-  @apply text-navy-700 dark:text-navy-100/90 leading-relaxed;
+  @apply text-lg text-navy-700 dark:text-navy-100/90 leading-relaxed;
 }
 .prose-insights h2 {
   @apply mt-10 mb-4 text-2xl font-semibold text-navy-800 dark:text-white;

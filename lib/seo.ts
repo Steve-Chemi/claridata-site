@@ -3,7 +3,7 @@ import type { Locale } from "./i18n/config";
 
 export const SITE_URL = "https://claridata.fr";
 export const SITE_NAME = "CLARIDATA";
-export const DEFAULT_OG_IMAGE = "/claridata-logo.png";
+export const DEFAULT_OG_IMAGE = "/claridata-partage.png";
 
 export function absoluteUrl(locale: Locale, path: string = ""): string {
   return `${SITE_URL}/${locale}${path}`;

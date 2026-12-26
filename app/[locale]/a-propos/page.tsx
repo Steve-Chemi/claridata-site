@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, externalLinks } from "@/lib/i18n";
-import { CtaLink } from "@/components/CtaLink";
+import { BookingPanel } from "@/components/BookingPanel";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, personJsonLd } from "@/lib/seo";
-import { CalendarIcon, DownloadIcon, LinkedInIcon } from "@/components/icons";
 
 export async function generateMetadata({
   params,
@@ -33,13 +32,7 @@ export default async function AboutPage({
   const t = dict.aboutPage;
 
   return (
-    <section className="py-16 md:py-24">
-      <Breadcrumbs
-        items={[
-          { name: dict.nav.home, href: `/${locale}` },
-          { name: dict.footer.founder, href: `/${locale}/a-propos` },
-        ]}
-      />
+    <>
       <JsonLd
         data={personJsonLd(locale, {
           linkedin: externalLinks.linkedin,
@@ -47,54 +40,45 @@ export default async function AboutPage({
           image: externalLinks.founderPhoto,
         })}
       />
-      <div className="mx-auto grid max-w-5xl items-start gap-12 px-4 sm:px-6 md:grid-cols-[0.8fr_1.2fr]">
-        <div className="overflow-hidden rounded-3xl shadow-md dark:shadow-navy-950/60">
-          <Image
-            src={externalLinks.founderPhoto}
-            alt={
-              locale === "fr"
-                ? "Steve Chemi, fondateur de CLARIDATA"
-                : "Steve Chemi, founder of CLARIDATA"
-            }
-            width={800}
-            height={1200}
-            className="h-auto w-full object-cover"
-            priority
-          />
-        </div>
-        <div>
-          <h1 className="font-display text-3xl font-bold text-navy-800 sm:text-4xl dark:text-white">
-            {t.title}
-          </h1>
-          <p className="mt-1 text-sm font-medium text-navy-400 dark:text-navy-300">
-            Steve Chemi Ngoulou
-          </p>
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-navy-600 dark:text-navy-100/90">
-            {t.paragraphs.map((p) => (
-              <p key={p.slice(0, 30)}>{p}</p>
-            ))}
+      <section data-bar="dark" className="bg-navy-950 text-white">
+        <div className="wrap grid items-end gap-12 pt-28 lg:min-h-svh lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          <div className="pb-4 lg:pb-24">
+            <Breadcrumbs
+              items={[
+                { name: dict.nav.home, href: `/${locale}` },
+                { name: dict.footer.founder, href: `/${locale}/a-propos` },
+              ]}
+            />
+            <h1 className="display mt-5 text-[clamp(2.2rem,4.6vw,4.4rem)]">{t.title}</h1>
+            <p className="mt-6 text-lg font-semibold">Steve Chemi Ngoulou</p>
+            <div className="mt-5 max-w-xl space-y-4 text-pretty text-xl text-navy-100">
+              {t.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <ul className="tags mt-9 max-w-xl">
+              {t.fields.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            <a href={externalLinks.linkedin} target="_blank" rel="noopener noreferrer" className="lk mt-8">
+              {t.linkedinCta}
+            </a>
           </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <CtaLink href={externalLinks.booking} external>
-              <CalendarIcon className="h-4 w-4" />
-              {dict.common.bookCall}
-            </CtaLink>
-            <CtaLink href={externalLinks.presentationPdf} variant="secondary">
-              <DownloadIcon className="h-4 w-4" />
-              {dict.common.downloadPdfLong}
-            </CtaLink>
+          {/* La photo a un fond blanc : elle se fond dans l'aplat clair */}
+          <div className="relative mx-auto aspect-[5/6] w-full max-w-md overflow-hidden rounded-tl-xl rounded-tr-[clamp(90px,16vw,240px)] bg-navy-50 lg:max-h-[78svh] lg:max-w-none">
+            <Image
+              src={externalLinks.founderPhoto}
+              alt={locale === "fr" ? "Steve Chemi, fondateur de CLARIDATA" : "Steve Chemi, founder of CLARIDATA"}
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover object-top mix-blend-multiply"
+              preload
+            />
           </div>
-          <a
-            href={externalLinks.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-500 transition hover:text-violet-500 dark:text-cyan-400 dark:hover:text-cyan-300"
-          >
-            <LinkedInIcon className="h-4 w-4" />
-            {t.linkedinCta}
-          </a>
         </div>
-      </div>
-    </section>
+      </section>
+      <BookingPanel dict={dict} />
+    </>
   );
 }
